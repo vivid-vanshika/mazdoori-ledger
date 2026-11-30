@@ -9,7 +9,13 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <h1>मज़दूरी लेजर <small>Mazdoori Ledger</small></h1>
+      <div class="brand">
+        <h1>मज़दूरी लेजर <small>Mazdoori Ledger</small></h1>
+      </div>
+      <div class="total-pill" aria-label="Total Baaki">
+        <span>कुल बाकी:</span>
+        <strong id="totalBaaki">₹0</strong>
+      </div>
     </div>
   </header>
 
@@ -44,9 +50,11 @@
             <span class="listening-pill">सुन रहा हूँ...</span>
             <small>Listening · हिंदी / Hinglish</small>
           </span>
+          <div class="hint-chips" aria-label="Voice examples">
+            <span class="hint-chip">"आज की हाज़िरी लगाओ"</span>
+            <span class="hint-chip">"Sharma se 500 advance liya"</span>
+          </div>
         </div>
-
-        <p id="live" aria-live="polite"></p>
 
         <form id="typedForm">
           <span class="input-ico" aria-hidden="true">
@@ -55,7 +63,7 @@
               <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
             </svg>
           </span>
-          <input id="typed" placeholder="लिखकर जोड़ें / Type: 500 advance liya" autocomplete="off">
+          <input id="typed" placeholder="लिखकर जोड़ें / Type entry..." autocomplete="off">
           <button type="submit" aria-label="Bhejein">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -63,6 +71,8 @@
             </svg>
           </button>
         </form>
+
+        <p id="live" aria-live="polite"></p>
       </section>
 
       <section id="card" hidden>
@@ -105,10 +115,10 @@
             </button>
             <button id="edit" type="button">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+                <path d="M3 10h10a5 5 0 0 1 5 5v2"></path>
+                <polyline points="7 6 3 10 7 14"></polyline>
               </svg>
-              <span>बदलो <small>Badlo</small></span>
+              <span>बदलो <small>Undo / Badlo</small></span>
             </button>
           </div>
           <button id="no" type="button">रद्द करें · Cancel</button>
@@ -130,10 +140,8 @@
     </section>
 
     <section id="view-history" hidden>
-      <div class="section-head">
-        <h2>हिसाब</h2>
-        <span>History</span>
-      </div>
+      <div id="historyFilters" class="filter-bar" role="group" aria-label="Filter by contractor"></div>
+      <div id="historySummary" class="history-summary"></div>
       <ul id="list"></ul>
     </section>
 
@@ -153,20 +161,33 @@
         </label>
       </div>
 
+      <section class="share-summary-card" aria-label="Wage Summary Card">
+        <div class="share-summary-top">
+          <div class="share-summary-title-wrap" id="shareTitleWrap">
+            <h2 id="shareHeading">हिसाब सारांश</h2>
+            <p class="share-sub">Wage Summary</p>
+          </div>
+          <button id="listenBtn" type="button" aria-label="Listen to wage summary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span>सुनें • Listen</span>
+          </button>
+        </div>
+        <div id="shareSummary"></div>
+      </section>
+
       <div class="share-card">
         <div class="share-card-head">
-          <div>
-            <h2>हिसाब सारांश</h2>
-            <small>Wage Summary</small>
-          </div>
-          <div class="share-badge-ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
-              <path d="M8 7h8"></path>
-              <path d="M8 11h8"></path>
-              <path d="M8 15h5"></path>
+          <span class="preview-label">मैसेज प्रीव्यू · RECEIPT PREVIEW</span>
+          <span class="preview-ico" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
             </svg>
-          </div>
+          </span>
         </div>
         <pre id="shareText"></pre>
       </div>
@@ -223,5 +244,80 @@
 
   <script src="parser.js"></script>
   <script src="app.js"></script>
+  <script>
+    (() => {
+      const filtersEl = document.getElementById('historyFilters');
+      const summaryEl = document.getElementById('historySummary');
+      const listEl = document.getElementById('list');
+      const listenBtn = document.getElementById('listenBtn');
+      let activeFilter = 'all';
+
+      function applyHistoryFilter(filter) {
+        activeFilter = filter || 'all';
+        if (!filtersEl || !listEl) return;
+        const chips = filtersEl.querySelectorAll('.filter-chip');
+        let matched = false;
+        chips.forEach(c => {
+          const isMatch = c.dataset.filter === activeFilter;
+          if (isMatch) matched = true;
+          c.classList.toggle('on', isMatch);
+        });
+        if (!matched) {
+          activeFilter = 'all';
+          const allChip = filtersEl.querySelector('[data-filter="all"]');
+          if (allChip) allChip.classList.add('on');
+        }
+
+        const rows = listEl.querySelectorAll('.entry-row');
+        const dateHeads = listEl.querySelectorAll('.date-head');
+        let count = 0;
+        const visibleDates = new Set();
+        const contractorBaaki = {};
+        rows.forEach(row => {
+          const c = row.dataset.contractor || '';
+          const show = activeFilter === 'all' || c === activeFilter;
+          row.hidden = !show;
+          if (show) {
+            count++;
+            visibleDates.add(row.dataset.date);
+            contractorBaaki[c] = parseInt(row.dataset.baaki || '0', 10);
+          }
+        });
+        dateHeads.forEach(dh => {
+          dh.hidden = !visibleDates.has(dh.dataset.date);
+        });
+        if (summaryEl && rows.length) {
+          const due = Object.values(contractorBaaki).reduce((a, b) => a + b, 0);
+          summaryEl.innerHTML = '<span><b>' + count + ' प्रविष्टियाँ</b> • ' + count + ' entries</span>' +
+            '<span>कुल बाकी: <b class="sum-due">₹' + due.toLocaleString('en-IN') + ' Baaki</b></span>';
+        }
+      }
+
+      if (filtersEl) {
+        filtersEl.addEventListener('click', ev => {
+          const btn = ev.target.closest('.filter-chip');
+          if (!btn) return;
+          applyHistoryFilter(btn.dataset.filter);
+        });
+      }
+
+      if (listEl && typeof MutationObserver !== 'undefined') {
+        new MutationObserver(() => applyHistoryFilter(activeFilter)).observe(listEl, { childList: true });
+      }
+
+      if (listenBtn) {
+        listenBtn.addEventListener('click', () => {
+          const text = (document.getElementById('shareText') || {}).textContent || '';
+          if (!text) return;
+          try {
+            speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = 'hi-IN';
+            speechSynthesis.speak(u);
+          } catch (e) {}
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
