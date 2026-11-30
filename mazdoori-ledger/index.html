@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mazdoori Ledger</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>मज़दूरी लेजर <small>Mazdoori Ledger</small></h1>
+  <nav>
+    <button data-tab="home" class="on">घर<small>Home</small></button>
+    <button data-tab="history">हिसाब<small>History</small></button>
+    <button data-tab="share">भेजें<small>Share</small></button>
+  </nav>
+</header>
+<main>
+  <section id="view-home">
+    <button id="mic" aria-label="बोलिए, tap and speak"><span class="ico">🎤</span><span>बोलिए<small>Tap and speak</small></span></button>
+    <p id="live" aria-live="polite"></p>
+    <p id="msg" role="status"></p>
+    <form id="typedForm">
+      <input id="typed" placeholder="Ya type karein: 500 advance liya" autocomplete="off">
+      <button>Bhejein</button>
+    </form>
+    <section id="card" hidden>
+      <p id="heard"></p>
+      <h2 id="sum"></h2>
+      <div id="fields" hidden>
+        <label>Contractor <input id="fName"></label>
+        <label>Kya? <select id="fType"><option value="">-- chuno --</option><option value="work">Kaam (dihadi)</option><option value="advance">Advance</option><option value="payment">Payment mile</option></select></label>
+        <label>Rupaye ₹ <input id="fAmt" type="number" inputmode="numeric"></label>
+        <label>Tareekh <input id="fDate" type="date"></label>
+      </div>
+      <div class="row">
+        <button id="yes">हाँ ✓ <small>Haan</small></button>
+        <button id="edit">बदलो <small>Badlo</small></button>
+        <button id="no">रद्द <small>Cancel</small></button>
+      </div>
+    </section>
+    <div id="balances"></div>
+  </section>
+  <section id="view-history" hidden><ul id="list"></ul></section>
+  <section id="view-share" hidden>
+    <label>Contractor <select id="shareWho"></select></label>
+    <pre id="shareText"></pre>
+    <div class="row"><a id="wa" target="_blank" rel="noopener">WhatsApp par bhejein</a><button id="copy">Copy</button></div>
+  </section>
+</main>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
