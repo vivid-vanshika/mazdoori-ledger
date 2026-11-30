@@ -1,54 +1,227 @@
 <!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mazdoori Ledger</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mazdoori Ledger</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>मज़दूरी लेजर <small>Mazdoori Ledger</small></h1>
-  <nav>
-    <button data-tab="home" class="on">घर<small>Home</small></button>
-    <button data-tab="history">हिसाब<small>History</small></button>
-    <button data-tab="share">भेजें<small>Share</small></button>
-  </nav>
-</header>
-<main>
-  <section id="view-home">
-    <button id="mic" aria-label="बोलिए, tap and speak"><span class="ico">🎤</span><span>बोलिए<small>Tap and speak</small></span></button>
-    <p id="live" aria-live="polite"></p>
-    <p id="msg" role="status"></p>
-    <form id="typedForm">
-      <input id="typed" placeholder="Ya type karein: 500 advance liya" autocomplete="off">
-      <button>Bhejein</button>
-    </form>
-    <section id="card" hidden>
-      <p id="heard"></p>
-      <h2 id="sum"></h2>
-      <div id="fields" hidden>
-        <label>Contractor <input id="fName"></label>
-        <label>Kya? <select id="fType"><option value="">-- chuno --</option><option value="work">Kaam (dihadi)</option><option value="advance">Advance</option><option value="payment">Payment mile</option></select></label>
-        <label>Rupaye ₹ <input id="fAmt" type="number" inputmode="numeric"></label>
-        <label>Tareekh <input id="fDate" type="date"></label>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1>मज़दूरी लेजर <small>Mazdoori Ledger</small></h1>
+    </div>
+  </header>
+
+  <main>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <section id="view-home">
+      <section class="mic-hero" aria-label="Voice entry">
+        <button id="mic" type="button" aria-label="बोलिए, tap and speak">
+          <span class="mic-ring mic-ring-outer" aria-hidden="true"></span>
+          <span class="mic-ring mic-ring-inner" aria-hidden="true"></span>
+          <span class="mic-core" aria-hidden="true">
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"></rect>
+              <path d="M5 10a7 7 0 0 0 14 0"></path>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+            </svg>
+          </span>
+        </button>
+
+        <div class="waveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="mic-caption">
+          <span class="mic-idle">
+            <strong class="mic-hi">बोलिए</strong>
+            <small>Tap and speak</small>
+          </span>
+          <span class="mic-listening">
+            <span class="listening-pill">सुन रहा हूँ...</span>
+            <small>Listening · हिंदी / Hinglish</small>
+          </span>
+        </div>
+
+        <p id="live" aria-live="polite"></p>
+
+        <form id="typedForm">
+          <span class="input-ico" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+          </span>
+          <input id="typed" placeholder="लिखकर जोड़ें / Type: 500 advance liya" autocomplete="off">
+          <button type="submit" aria-label="Bhejein">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+          </button>
+        </form>
+      </section>
+
+      <section id="card" hidden>
+        <div class="card-handle" aria-hidden="true"></div>
+        <p id="heard"></p>
+        <div class="sum-box">
+          <h2 id="sum"></h2>
+          <p class="sum-sub">सही है? · Confirm entry</p>
+        </div>
+        <div id="fields" hidden>
+          <label>
+            <span class="field-lbl">ठेकेदार / Contractor</span>
+            <input id="fName" required placeholder="Contractor ka naam">
+          </label>
+          <label>
+            <span class="field-lbl">प्रकार / Kya?</span>
+            <select id="fType" required>
+              <option value="">-- chuno --</option>
+              <option value="work">काम · Kaam (dihadi)</option>
+              <option value="advance">एडवांस · Advance</option>
+              <option value="payment">पेमेंट मिला · Payment mila</option>
+            </select>
+          </label>
+          <label>
+            <span class="field-lbl">रुपये / Rupaye ₹</span>
+            <input id="fAmt" type="number" inputmode="numeric" min="1" required placeholder="0">
+          </label>
+          <label>
+            <span class="field-lbl">तारीख / Tareekh</span>
+            <input id="fDate" type="date" required>
+          </label>
+        </div>
+        <div class="card-actions">
+          <div class="card-primary-row">
+            <button id="yes" type="button">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>हाँ ✓ <small>Haan</small></span>
+            </button>
+            <button id="edit" type="button">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+              </svg>
+              <span>बदलो <small>Badlo</small></span>
+            </button>
+          </div>
+          <button id="no" type="button">रद्द करें · Cancel</button>
+        </div>
+      </section>
+
+      <div id="done" hidden>
+        <span id="doneNet"></span>
+        <span id="doneBal"></span>
       </div>
-      <div class="row">
-        <button id="yes">हाँ ✓ <small>Haan</small></button>
-        <button id="edit">बदलो <small>Badlo</small></button>
-        <button id="no">रद्द <small>Cancel</small></button>
+
+      <section class="balances-section">
+        <div class="section-head">
+          <h2>ठेकेदार हिसाब</h2>
+          <span>Contractor Balances</span>
+        </div>
+        <div id="balances"></div>
+      </section>
+    </section>
+
+    <section id="view-history" hidden>
+      <div class="section-head">
+        <h2>हिसाब</h2>
+        <span>History</span>
+      </div>
+      <ul id="list"></ul>
+    </section>
+
+    <section id="view-share" hidden>
+      <div class="share-picker">
+        <div class="picker-ico" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+        </div>
+        <label class="picker-lbl">
+          <span>ठेकेदार / Contractor</span>
+          <select id="shareWho"></select>
+        </label>
+      </div>
+
+      <div class="share-card">
+        <div class="share-card-head">
+          <div>
+            <h2>हिसाब सारांश</h2>
+            <small>Wage Summary</small>
+          </div>
+          <div class="share-badge-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+              <path d="M8 7h8"></path>
+              <path d="M8 11h8"></path>
+              <path d="M8 15h5"></path>
+            </svg>
+          </div>
+        </div>
+        <pre id="shareText"></pre>
+      </div>
+
+      <div class="share-actions">
+        <a id="wa" target="_blank" rel="noopener">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span>WhatsApp par bhejein <small>व्हाट्सएप पर भेजें</small></span>
+        </a>
+        <button id="copy" type="button">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span>कॉपी करें / Copy</span>
+        </button>
       </div>
     </section>
-    <div id="balances"></div>
-  </section>
-  <section id="view-history" hidden><ul id="list"></ul></section>
-  <section id="view-share" hidden>
-    <label>Contractor <select id="shareWho"></select></label>
-    <pre id="shareText"></pre>
-    <div class="row"><a id="wa" target="_blank" rel="noopener">WhatsApp par bhejein</a><button id="copy">Copy</button></div>
-  </section>
-</main>
-<script src="parser.js"></script>
-<script src="app.js"></script>
+  </main>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <button data-tab="home" class="on" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>घर<small>Home</small></span>
+      </button>
+      <button data-tab="history" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+          <path d="M8 7h8"></path>
+          <path d="M8 11h8"></path>
+          <path d="M8 15h5"></path>
+        </svg>
+        <span>हिसाब<small>History</small></span>
+      </button>
+      <button data-tab="share" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span>भेजें<small>Share</small></span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

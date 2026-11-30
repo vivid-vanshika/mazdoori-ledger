@@ -102,14 +102,32 @@
   // ---- screens ----
   function render() {
     const n = names();
-    $('#balances').innerHTML = n.map(c => { const b = bal(c); return `<div class="bal"><h3>${esc(c)}</h3>
-      <div><span>Kamai (${b.days} din)</span><b class="work">${rs(b.earned)}</b></div>
-      <div><span>Advance</span><b class="advance">${rs(b.advance)}</b></div>
-      <div><span>Payment mile</span><b class="payment">${rs(b.payment)}</b></div>
-      <div><span>बाकी <small>Baaki</small></span><span class="big">${rs(b.baaki)}</span></div></div>`; }).join('') || '<p class="empty">Mic dabakar apna pehla din likhein.</p>';
+    $('#balances').innerHTML = n.map(c => { const b = bal(c); return `<article class="bal">
+      <div class="bal-top">
+        <div class="bal-who"><h3>${esc(c)}</h3><p class="bal-days">${b.days} दिन काम · ${b.days} days</p></div>
+        <div class="bal-due"><span class="bal-due-lbl">बाकी / Baaki</span><span class="big">${rs(b.baaki)}</span></div>
+      </div>
+      <div class="bal-grid">
+        <div class="bal-tile work-tile"><span class="tile-lbl">काम · Kamai</span><b class="work">${rs(b.earned)}</b></div>
+        <div class="bal-tile adv-tile"><span class="tile-lbl">एडवांस · Advance</span><b class="advance">${rs(b.advance)}</b></div>
+        <div class="bal-tile pay-tile"><span class="tile-lbl">पेमेंट मिला · Payment mile</span><b class="payment">${rs(b.payment)}</b></div>
+      </div>
+    </article>`; }).join('') || '<p class="empty">अभी कोई हिसाब नहीं है · Mic dabakar apna pehla din likhein.</p>';
     const items = [...db.entries].sort((a, b) => b.date.localeCompare(a.date));
-    $('#list').innerHTML = items.map(e => `<li><div class="top"><span>${e.date} · ${esc(e.contractor)}</span><span class="${e.type}">${LBL[e.type]} ${rs(e.amount)}</span></div>
-      <div class="row"><button data-edit="${e.id}">Badlo</button><button data-del="${e.id}">Hatao</button></div></li>`).join('') || '<p class="empty">Abhi koi entry nahi hai.</p>';
+    $('#list').innerHTML = items.map(e => `<li class="entry-row">
+      <div class="entry-main">
+        <div class="entry-ico ${e.type}-ico" aria-hidden="true">${e.type === 'work' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>' : e.type === 'advance' ? '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>' : '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>'}</div>
+        <div class="entry-info">
+          <div class="entry-title-row"><strong class="entry-who">${esc(e.contractor)}</strong><span class="entry-date">${e.date}</span></div>
+          <span class="entry-badge ${e.type}-badge">${e.type === 'work' ? 'काम · ' : e.type === 'advance' ? 'एडवांस · ' : 'पेमेंट मिला · '}${LBL[e.type]}</span>
+        </div>
+        <span class="entry-amt ${e.type}">${rs(e.amount)}</span>
+      </div>
+      <div class="row entry-actions">
+        <button data-edit="${e.id}" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"></path></svg><span>बदलें · Badlo</span></button>
+        <button data-del="${e.id}" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>हटाएं · Hatao</span></button>
+      </div>
+    </li>`).join('') || '<li class="empty">अभी कोई हिसाब नहीं है · Abhi koi entry nahi hai.</li>';
     $('#shareWho').innerHTML = n.map(c => `<option>${esc(c)}</option>`).join('');
     share();
   }
